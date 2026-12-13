@@ -10,4 +10,5 @@ print(game.get("plataforma", "PC"))
 game["nota"] = 10.0
 game["plataforma"] = "PS5"
 
-del game["genero"]
+for chave, valor in game.items():
+    print(f"{chave}: {valor}")
