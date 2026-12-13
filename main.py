@@ -1,5 +1,13 @@
-num = int(input("Digite um valor para a tabuada: "))
+game = {
+    "nome": "Elden Ring",
+    "genero": "RPG",
+    "nota": 9.8
+}
 
-for i in range(1, 11):
-    resutado = num * i
-    print(f"{num} x {i} = {resutado}")
+print(game["nome"])
+print(game.get("plataforma", "PC"))
+
+game["nota"] = 10.0
+game["plataforma"] = "PS5"
+
+del game["genero"]
