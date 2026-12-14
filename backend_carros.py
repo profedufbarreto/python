@@ -72,3 +72,62 @@ def editar():
     
     con = conectar()
     carro = con.execute("SELECT * FROM carros WHERE id = ?", (id_carro,)).fetchall()
+    
+    if not carro:
+        print("ID não encontrado.")
+        con.close()
+        return
+    
+    print(f"Editando '{carro['marca']} {carro['modelo']}' (pressione Enter para menter o atual)")
+    marca = input(f"Nova marca [{carro['marca']}]: ").strip() or carro["marca"]
+    modelo = input(f"Novo modelo [{carro['modelo']}]: ").strip() or carro["modelo"]
+    
+    ano_str = input(f"Novo ano [{carro['ano']}]: ").strip()
+    ano = int(ano_str) if ano_str else carro["ano"]
+    
+    preco_str = input(f"Novo preço [{carro['preco']}]: ").strip()
+    preco = float(preco_str) if preco_str else carro["preco"]
+    
+    con.execute(
+        "UPDATE carros SET marca = ?, modelo = ?, ano = ?, preco = ? WHERE id = ?",
+        (marca, modelo, ano, preco, id_carro)
+    )
+    con.commit()
+    con.close()
+    print("Cadastro do veículo atualizado com sucesso!")
+    
+def excluir():
+    listar()
+    id_carro = int(input("\nDigite o ID do carro para excluir: ").strip())
+    
+    con = conectar()
+    cursor = con.execute("DELETE FROM carros WHERE id = ?", (id_carro))
+    con.commit()
+    con.close()
+    
+    if cursor.rowcount > 0:
+        print("Veículo removido do banco!")
+    else:
+        print("ID não encontrado.")
+        
+criar_tabela()
+
+while True:
+    print("\n1 - Cadastrar | 2 - Listar | 3 - Buscar | 4 - Editar | 5 - Excluir | 6 - Sair")
+    opcao = input("Opção: ").strip()
+    
+    if opcao == "1":
+        cadastrar()
+    elif opcao == "2":
+        listar()
+    elif opcao == "3":
+        buscar()
+    elif opcao == "4":
+        editar()
+    elif opcao == "5":
+        excluir()
+    elif opcao == "6":
+        print("Encerrando..")
+        break
+    else:
+        print("Opção inválida!")
