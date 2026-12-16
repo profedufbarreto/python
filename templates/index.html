@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Alunos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    
+    <main class="container">
+
+        <h1>Cadastro de Alunos</h1>
+        <p>Preencha os dados abaixo para realizar seu cadastro.</p>
+
+        <form action="/cadastrar" method="POST">
+            <div class="campo">
+                <label for="nome">Nome Completo</label>
+                <br><br>
+                <input type="text" id="nome" name="nome" required>
+            </div>
+
+            <div class="campo">
+                <label for="email">E-mail</label>
+                <br><br>
+                <input type="email" name="email" id="email" required>
+            </div>
+
+            <div class="campo">
+                <label for="idade">Idade</label>
+                <br><br>
+                <input type="number" id="idade" name="idade" required>
+            </div>
+
+            <div class="campo">
+                <label for="curso">Curso Desejado</label>
+                <select name="curso" id="curso" required>
+                    <option value="">Selecione um curso</option>
+                    <option value="Python">Python</option>
+                    <option value="Desenvolvimento Web">Desenvolvimento Web</option>
+                    <option value="Excel">Excel</option>
+                </select>
+            </div>
+
+            <button type="submit">Cadastrar Aluno</button>
+        </form>
+
+    </main>
+
+</body>
+</html>
